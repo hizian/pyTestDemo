@@ -248,8 +248,9 @@ curl -X POST "http://127.0.0.1:8000/items/42/update?force=true" \\
   -H "Content-Type: application/json" \\
   -d '{"name": "iPhone Pro", "price": 8999.0}'
 
-## 6. POST /login  —  登录获取 Cookie (正确账号: admin/admin123 或 test/test123)
-curl -X POST "http://127.0.0.1:8000/login" \\
+## 6. POST /login  —  登录获取 Cookie (加 -v 查看响应头中的 Set-Cookie)
+# -v 会打印完整的请求/响应头,能看到 Set-Cookie: auth_token=secret-token-123456
+curl -v -X POST "http://127.0.0.1:8000/login" \\
   -H "Content-Type: application/json" \\
   -d '{"username": "admin", "password": "admin123"}'
 
